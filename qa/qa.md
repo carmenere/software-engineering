@@ -1,4 +1,17 @@
-# ISTQB
+# Standards
+**ISO/IEC/IEEE 29119 Software Testing** is an internationally agreed **set of standards** for software testing.
+There are currently eight standards in the series ISO/IEC/IEEE 29119 series:
+
+- Part 1: Concepts and Definitions – freely available from ISO
+- Part 2: Test Processes
+- Part 3: Test Documentation
+- Part 4: Test Techniques
+- Part 5: Keyword Driven Testing
+- Part 6: Guidelines for the use of 29119 in Agile Projects 
+- Part 11: Testing of AI-Based Systems – freely available from ISO
+- Part 13: Testing of Biometric Systems
+
+
 **ISTQB** (International Software Testing Qualifications Board) is a global non-profit organization that sets standards and offers certifications for software testing professionals. 
 ISTQB (International Software Testing Qualifications Board) — международная организация по сертификации специалистов в области тестирования программного обеспечения, основанная в 2002 году. Она задаёт единые стандарты, терминологию и программы обучения для тестировщиков по всему миру.
 
@@ -132,50 +145,67 @@ Sanity testing verifies **specific functionality** after changes. For example, i
 
 <br>
 
-# Чек-лист. Тест-кейс. Тестовый сценарий. Тест-сьют
-**Чек-лист** - это краткий список функций или элементов, которые нужно проверить. В нем нет пошаговой инструкции, только что проверить (например, «проверить кнопку входа»).
+# Test scenario vs. Test case
+A **test scenario** is a high-level description of **what to test**. It describes a feature (a functionality) to be tested without details.<br>
+A **test case** is a detailed instruction of **how to test**. It includes precise details.<br>
 
-**Тест-кейс** — это детальная инструкция для одной конкретной проверки. Он содержит предусловия, точные шаги, тестовые данные и ожидаемый результат.
+**One test scenario** = **a set of related test cases**. **Scenarios** are the **umbrella**; **cases** are the **details underneath**.<br>
 
-**Тестовый сценарий** (**Test scenario**) — это более общее описание сквозного бизнес-процесса или цепочки действий, которая объединяет несколько шагов или условий (например, сценарий «оформление заказа от корзины до оплаты»).
+<br>
 
-**Тест-сьют** (**Test suite**) — это папка, набор или группа тест-кейсов, объединенных по какому-то признаку (например, регрессионный тест-сьют, сьют для проверки авторизации).
+**Relationship**:
+- test **scenarios** are derived **from** **SRS** (software requirements specification);
+- test **cases** are derived **from** test **scenarios**;
 
-Итого:
-- **чек-лист** - список пунктов для проверки;
-- **тест-кейс** - пошаговый алгоритм одной проверки;
-- **тестовый сценарий** - описание логического маршрута проверки;
-- **тест-сьют** - логический сборник тест-кейсов;
+<br>
 
-Из одного сценария часто делают несколько кейсов.
+Examples:
+- test **scenario**: test the login functionality;
+- **positive** test **case**: verify login with **valid** username and password;
+- **negative** test **case**: verify login with **invalid** username and password;
 
-Для регрессионного тестирования удобно иметь стабильный набор тест‑сьютов из проверенных тест‑кейсов, а чек‑листы использовать для быстрой валидации после хотфиксов.
+Typically, **each** *test case* has a few **key elements**:
+- **scenario** - link to scenario from which it was derived;
+- **ID** – a unique number or label;
+- **description** – the purpose of the test;
+- **preconditions** (**prerequisites**) – anything that must be set up first;
+- **expected result** – what should happen;
+- **actual result** – what occurred during the test;
 
-Шаблон тест кейса
+<br>
 
-Чек-лист — это упрощенный тест-кейс без шагов и прочего описания. Просто список того, что необходимо проверить. Более того, иногда список тест-кейсов является своего рода чек-листом, если смотреть просто на названия тест-кейсов.
+A **test case** is a **formal definition of a test**.<br>
 
-Основным недостатком чек-листов является зависимость качества тестирования от опыта и знаний конкретного тестировщика. Новые члены команды могут интерпретировать пункты проверки по-разному, что приводит к несогласованности результатов. Отсутствие детальных шагов усложняет воспроизведение найденных дефектов и затрудняет их анализ разработчиками. При аудите или сертификации продукта чек-листы редко принимаются как достаточное доказательство проведённого тестирования.
+<br>
 
-Чек-листы наиболее эффективны в динамичных проектах с частыми изменениями требований. В стартапах и малых командах, где каждый тестировщик глубоко понимает продукт, чек-листы позволяют максимально быстро адаптироваться к изменениям. При еженедельных релизах использование чек-листов сокращает накладные расходы на поддержку документации на 70-80%.
+## Example of a test case
+- **Scenario**: log in using a valid email and password on `example.com`;
+- **Test case ID**: TC001
+- **Description**: verify that a user can successfully log in to `example.com` using valid credentials;
+- **Preconditions**:
+  - the user has access to the `example.com` website;
+  - the `example.com` website is accessible;
+  - valid test credentials are available;
+- **Test steps**:
+  - navigate to the `example.com` login page;
+  - enter a valid username in the `Username` field;
+  - enter a valid password in the `Password` field;
+  - click the `Log In` button;
+  - verify a successful login by checking the inventory page;
+- **Expected result**:
+  - the user should be successfully logged in;
+  - the user should be redirected to the dashboard;
+  - dashboard elements should be visible;
 
-Исследовательское тестирование новой функциональности идеально подходит для применения чек-листов.
+<br>
 
-Тест-кейсы необходимы в проектах с высокими требованиями к документированию процесса тестирования. Медицинское ПО, финансовые системы и авиационные приложения требуют детальных доказательств проведённого тестирования для прохождения сертификации.
+# Test suite
+A **test suite** is a **set of test cases which are logically connected**. Eg: test cases which test the same functionality of an app.<br>
 
-В регулируемых отраслях наличие формальных тест-кейсов сокращает время аудита на 50-60%.
+<br>
 
-Сложные бизнес-процессы с множественными условиями и разветвлениями требуют тест-кейсов для обеспечения полноты покрытия. Интеграционное тестирование между несколькими системами практически невозможно качественно провести без детализированных сценариев. Тест-кейсы обеспечивают воспроизводимость сложных последовательностей действий и точную локализацию проблем при сбоях.
+# Checklist
+**Checklist** is a **tool**, nothing more. It is a **list of items** to be be checked or not.<br>
 
-Тестовый сценарий — это описание одного целостного пользовательского пути или логической последовательности действий.
+<br>
 
-Он показывает, как человек или система проходят процесс от начала до ожидаемого результата.
-
-Разница между тестовым сценарием и тестовым кейсом.
-
-Тест-кейс  проверяет одну конкретную функцию, содержит гораздо более подробные инструкции: куда именно нажать, какие данные ввести, иногда даже — как конкретно перемещать курсор.
-
-Тестовый сценарий описывает несколько функций и позволяет сымитировать последовательность действий пользователя.
-С его помощью можно проверить функциональность в целом и обнаружить ошибки, влияющие на всю работу приложения.
-
-Часто тестовый сценарий включает в себя несколько последовательных тест-кейсов.
