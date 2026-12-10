@@ -1,7 +1,24 @@
+# Table of contents
+- [Table of contents](#table-of-contents)
+- [Standards](#standards)
+- [A taxonomy of software testing types](#a-taxonomy-of-software-testing-types)
+  - [Manual Testing vs Automated Testing](#manual-testing-vs-automated-testing)
+  - [Functional testing types](#functional-testing-types)
+    - [System testing vs. UAT](#system-testing-vs-uat)
+  - [Non-Functional testing types](#non-functional-testing-types)
+- [Regression testing](#regression-testing)
+- [Smoke testing](#smoke-testing)
+- [Sanity testing](#sanity-testing)
+- [Test scenario vs. Test case](#test-scenario-vs-test-case)
+  - [Example of a test case](#example-of-a-test-case)
+- [Test suite](#test-suite)
+- [Checklist](#checklist)
+
+<br>
+
 # Standards
 **ISO/IEC/IEEE 29119 Software Testing** is an internationally agreed **set of standards** for software testing.
 There are currently eight standards in the series ISO/IEC/IEEE 29119 series:
-
 - Part 1: Concepts and Definitions – freely available from ISO
 - Part 2: Test Processes
 - Part 3: Test Documentation
@@ -206,6 +223,3 @@ A **test suite** is a **set of test cases which are logically connected**. Eg: t
 
 # Checklist
 **Checklist** is a **tool**, nothing more. It is a **list of items** to be be checked or not.<br>
-
-<br>
-
