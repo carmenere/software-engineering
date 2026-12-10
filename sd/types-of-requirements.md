@@ -247,11 +247,11 @@
 **Роли в команде**:
 - **PO** - Product Owner
 - **PM** - Project Manager
-- **BA** - Business Analyst - у нас нет, совмещена с PM
+- **BA** - Business Analyst
 - **SA** - System Analyst
 - **Arch** - Архитектор
 - **UX/UI** - UX/UI-дизайнер
-- **Tech** - Tech Lead - у нас нет, совмещена с Arch
+- **Tech** - Tech Lead
 - **TL** - Team Lead
 - **Dev** - Разработчики
 - **QA** - QA инженеры
@@ -262,7 +262,7 @@
 <br>
 
 **Соответствие ролей в команде артефактам**:
-|Артефакты|Что должен включать|PO|PM|SA|Arch|UX/UI|TL|Dev|QA|DevOps|TW|Support|
+|Артефакты|Что должен включать|PO|BA|SA|Arch|UX/UI|TL|Dev|QA|DevOps|TW|Support|
 |:--------|:------------------|:-|:-|:-|:---|:----|:-|:--|:-|:-----|:-|:------|
 |**BRD** (aka Vision & Scope)|BR|A|R|I|I|I|I|I|I|I|I|C (дает статистику жалоб и болей)|
 |**URD**|User stories, грейбоксы|A|R|R|I|I|I|I|I|I|I|I|
